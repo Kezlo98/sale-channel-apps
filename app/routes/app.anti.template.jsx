@@ -3,12 +3,13 @@ import {json} from "@remix-run/node";
 import {APpIndex} from "./app._index.jsx";
 import {Box, Page} from "@shopify/polaris";
 import {data} from "@remix-run/react";
-
+import ReactDOMServer from 'react-dom/server';
+import Table from "./table.jsx";
 export const loader = async ({ request }) => {
   // await authenticate.admin(request);
 
-  return json(
-    liquid({}),
+  return new Response(
+    renderPolarisAsHTML({}),
     {
       headers: {
         "Content-Type": "application/liquid"
@@ -16,7 +17,15 @@ export const loader = async ({ request }) => {
     }
   );
 };
+function renderPolarisAsHTML() {
+  // Render the component to an HTML string
+  const componentHTML = ReactDOMServer.renderToString(<Table />);
 
+  // Inject Polaris CSS into the HTML document
+
+
+  return componentHTML;
+}
 function Polaris(){
   return (
     <Page>
@@ -29,13 +38,12 @@ function Polaris(){
 
 function liquid(product) {
   return (
-    `{% assign products = "Product 1, Product 2, Product 3" | split: ", " %}
-{% for product_title in products %}
-  <div class="product">
-    <h2>{{ product_title }}</h2>
-    <!-- Simulate other product attributes as needed -->
-  </div>
-{% endfor %}`
+
+  '<div class="product">'
+    + '<h2>{{ shop }}</h2>'
+
+  +'</div>'
+
   )
 }
 
