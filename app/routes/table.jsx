@@ -1,4 +1,5 @@
-import  './abc.css'
+
+// Table component
 const Table = () => {
   const data = [
     { id: 1, name: 'John Doe', age: 28 },
@@ -7,7 +8,7 @@ const Table = () => {
   ];
 
   return (
-    <table className="simple-table" style={{ backgroundColor: '#a2a2f2' }}>
+    <table className="simple-table">
       <thead>
       <tr>
         <th>ID</th>
@@ -27,5 +28,4 @@ const Table = () => {
     </table>
   );
 };
-
-export default Table;
+export  default  Table
