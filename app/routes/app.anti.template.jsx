@@ -18,13 +18,7 @@ export const loader = async ({ request }) => {
   );
 };
 function renderPolarisAsHTML() {
-  // Render the component to an HTML string
-  const componentHTML = ReactDOMServer.renderToString(<Table />);
-
-  // Inject Polaris CSS into the HTML document
-
-
-  return componentHTML;
+  return ReactDOMServer.renderToString(<Table />);
 }
 function Polaris(){
   return (
